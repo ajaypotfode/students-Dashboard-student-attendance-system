@@ -1,4 +1,3 @@
-
 import type { ClassResult } from '@/types/ClassTypes'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { TwoBoxSkeleton, Spinner } from './Spinner'
@@ -30,7 +29,7 @@ const AttendenceDetailsCard = ({ classData, loading }: { classData: ClassResult 
                     {/* <span className={`font-bold ${>= 75 ? "text-green-400" : "text-yellow-400"}`}> */}
                     {loading['generateQr'] ? <Spinner className='w-4 h-4' />
                         : (classData && <span className={`font-bold`}>
-                            {Math.floor((classData?.attendence / classData?.totalClass) * 100)} %
+                            {classData?.totalClass === 0 ? 0 : Math.round((classData?.attendence / classData?.totalClass) * 100)} %
                         </span>)}
                 </div>
             </CardContent>
